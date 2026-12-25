@@ -6,6 +6,9 @@ versions follow [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- AdLib notes went missing: a note the game ended and began again in one timer
+  interrupt reached the emulated chip as one held note, which died away. In the first 90 seconds,
+  453 of 1,291 notes were lost; now none are.
 - The game's clock ran minutes ahead: timer 0's counter was out of phase with
   IRQ 0, and the game adds the two together.
 
