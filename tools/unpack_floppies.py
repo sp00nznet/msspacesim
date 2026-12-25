@@ -14,7 +14,7 @@ Haruyasu Yoshizaki published. Each member carries a CRC-16 of its contents,
 which is checked, so a bad image stops here rather than in the game.
 
 The images can be in a folder (`... 1.IMA` .. `3.IMA`, any case) or in the
-archive.org zip they come in (msspacesim.zip); both are read where they lie.
+zip they come in; both are read where they lie.
 """
 import os
 import struct
@@ -246,7 +246,7 @@ def lzh_members(sfx):
 
 
 def find_images(src):
-    """{1: bytes, 2: bytes, 3: bytes} from a folder or the archive.org zip."""
+    """{1: bytes, 2: bytes, 3: bytes} from a folder or a zip."""
     imgs = {}
 
     def take(name, read):
@@ -271,7 +271,7 @@ def find_images(src):
     missing = [k for k in (1, 2, 3) if k not in imgs]
     if missing:
         raise SystemExit(f'floppy image(s) {missing} not found in {src}: expected names ending '
-                         f'"1.IMA", "2.IMA", "3.IMA" (or the archive.org zip)')
+                         f'"1.IMA", "2.IMA", "3.IMA" (or a zip of them)')
     return imgs
 
 
